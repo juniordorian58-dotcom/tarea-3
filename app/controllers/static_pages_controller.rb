@@ -11,5 +11,8 @@ class StaticPagesController < ApplicationController
   def about
     # Lógica de la acción 'about' (si es necesario)
   end
+  def contact
+    # Lógica de la acción 'about' (si es necesario)
+  end
 end
 

@@ -1,17 +1,17 @@
 Rails.application.routes.draw do
+  # Define la ruta raíz como la acción home del controlador static_pages
+  root "static_pages#home"
+
+  # Define las otras rutas de la página estática
   get "static_pages/home"
   get "static_pages/help"
-  # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html
+  get 'static_pages/about'
+  get 'static_pages/contact'
 
-  # Reveal health status on /up that returns 200 if the app boots with no exceptions, otherwise 500.
-  # Can be used by load balancers and uptime monitors to verify that the app is live.
+  # Ruta para la comprobación de salud del servidor
   get "up" => "rails/health#show", as: :rails_health_check
 
-  # Render dynamic PWA files from app/views/pwa/* (remember to link manifest in application.html.erb)
+  # Otras rutas relacionadas con PWA (opcional)
   # get "manifest" => "rails/pwa#manifest", as: :pwa_manifest
   # get "service-worker" => "rails/pwa#service_worker", as: :pwa_service_worker
-
-  # Defines the root path route ("/")
-  # root "posts#index"
-  get 'static_pages/about'
 end
