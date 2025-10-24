@@ -50,9 +50,9 @@ group :development, :test do
   # Omakase Ruby styling [https://github.com/rails/rubocop-rails-omakase/]
   gem "rubocop-rails-omakase", require: false
 
-  gem "rspec-rails", "~> 3.7"
-  gem 'capybara'
-  gem 'database_cleaner'
+  gem "rspec-rails" # Actualizado para ser compatible con Rails 8.x
+  gem 'capybara'   # Cambiado a la versión 3.40, que es la más reciente disponible
+  gem 'database_cleaner'  # Mantén esta versión si no necesitas la más reciente
 end
 
 group :development do

@@ -1,64 +1,47 @@
-# This file is copied to spec/ when you run 'rails generate rspec:install'
+# spec/rails_helper.rb
 require 'spec_helper'
+
 ENV['RAILS_ENV'] ||= 'test'
 
+# Requiere el entorno de Rails (esto carga toda la aplicación)
 require File.expand_path('../config/environment', __dir__)
 
-# Prevent database truncation if the environment is production
+# Evita la ejecución de pruebas en el entorno de producción
 abort("The Rails environment is running in production mode!") if Rails.env.production?
-require 'rspec/rails'
-require "capybara/rspec"
-# Add additional requires below this line. Rails is not loaded until this point!
 
-# Requires supporting ruby files with custom matchers and macros, etc, in
-# spec/support/ and its subdirectories. Files matching `spec/**/*_spec.rb` are
-# run as spec files by default. This means that files in spec/support that end
-# in _spec.rb will both be required and run as specs, causing the specs to be
-# run twice. It is recommended that you do not name files matching this glob to
-# end with _spec.rb. You can configure this pattern with the --pattern
-# option on the command line or in ~/.rspec, .rspec or `.rspec-local`.
-#
-# The following line is provided for convenience purposes. It has the downside
-# of increasing the boot-up time by auto-requiring all files in the support
-# directory. Alternatively, in the individual `*_spec.rb` files, manually
-# require only the support files necessary.
-#
+# Requiere las dependencias necesarias de RSpec y Capybara
+require 'rspec/rails'
+require 'capybara/rspec'  # Requiere Capybara para poder usar sus funcionalidades de DSL
+
+# Puedes agregar otros requerimientos de archivos ruby en 'spec/support' si los necesitas.
 # Dir[Rails.root.join('spec', 'support', '**', '*.rb')].each { |f| require f }
 
-# Checks for pending migrations and applies them before tests are run.
-# If you are not using ActiveRecord, you can remove these lines.
+# Comprobación y ejecución de migraciones pendientes antes de correr las pruebas
 begin
   ActiveRecord::Migration.maintain_test_schema!
 rescue ActiveRecord::PendingMigrationError => e
   puts e.to_s.strip
   exit 1
 end
+
+# Configuración de RSpec
 RSpec.configure do |config|
-  # Remove this line if you're not using ActiveRecord or ActiveRecord fixtures
-  config.fixture_path = "#{::Rails.root}/spec/fixtures"
+  # No estamos usando fixtures, asegúrate de que esta línea esté eliminada o comentada
+  # config.fixture_path = "#{::Rails.root}/spec/fixtures"  # Ya no estamos usando fixtures
 
-  # If you're not using ActiveRecord, or you'd prefer not to run each of your
-  # examples within a transaction, remove the following line or assign false
-  # instead of true.
-  config.use_transactional_fixtures = true
+  # Si no usas ActiveRecord o prefieres no correr cada ejemplo dentro de una transacción, ponlo en false.
+  # Si usas ActiveRecord y prefieres que cada prueba corra dentro de una transacción, ponlo en true.
+  config.use_transactional_fixtures = false  # Aquí lo he dejado en false, pero si quieres usar transacciones, cámbialo a true
 
-  # RSpec Rails can automatically mix in different behaviours to your tests
-  # based on their file location, for example enabling you to call `get` and
-  # `post` in specs under `spec/controllers`.
-  #
-  # You can disable this behaviour by removing the line below, and instead
-  # explicitly tag your specs with their type, e.g.:
-  #
-  #     RSpec.describe UsersController, :type => :controller do
-  #       # ...
-  #     end
-  #
-  # The different available types are documented in the features, such as in
-  # https://relishapp.com/rspec/rspec-rails/docs
+  # Configuración automática de RSpec para los diferentes tipos de pruebas
   config.infer_spec_type_from_file_location!
 
-  # Filter lines from Rails gems in backtraces.
+  # Filtra las líneas de las gemas de Rails en los backtraces para facilitar la depuración
   config.filter_rails_from_backtrace!
-  # arbitrary gems may also be filtered via:
-  # config.filter_gems_from_backtrace("gem name")
+
+  # Si usas Capybara, asegúrate de que esta línea esté presente
+  config.include Capybara::DSL
+
+  # Configuración adicional opcional para otras gemas
+  # config.include FactoryBot::Syntax::Methods  # Si usas FactoryBot, descomenta esta línea
 end
