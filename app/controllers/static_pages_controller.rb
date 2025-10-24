@@ -12,3 +12,4 @@ class StaticPagesController < ApplicationController
     # Lógica de la acción 'about' (si es necesario)
   end
 end
+
